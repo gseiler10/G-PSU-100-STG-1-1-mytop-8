@@ -10,8 +10,7 @@
 
 int my_getloadavg(double load[], int nb)
 {
-    int files;
-    int i;
+    FILE *files = fopen("/proc/loadavg", "r");
 
     if (files == NULL) {
         return -1;
