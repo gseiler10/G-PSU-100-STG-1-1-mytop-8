@@ -5,16 +5,20 @@
 ** init_ncurse.c
 */
 
-#include <curses.h>
-#include "my.h"
 #include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include "my.h"
 
 void debut_ncurse(void)
 {
     if (initscr() == NULL) {
-        fprintf(stderr, "Erreur: Terminal est non compatible à ncurses\n");
+        fprintf(stderr, "Erreur: Terminal non compatible\n");
         exit(ERREUR);
     }
+    cbreak();
+    noecho();
+    keypad(stdscr, TRUE);
     curs_set(0);
     timeout(TEMPS_ATTENTE);
 }
@@ -24,3 +28,16 @@ void fin_ncurses(void)
     endwin();
 }
 
+void display_all(void)
+{
+    clear();
+    mvprintw(0, 0, "top -");
+    display_uptime();
+    print_loadavg();
+    print_tasks();
+    print_cpu();
+    print_memory();
+    print_process_header();
+    print_processes();
+    refresh();
+}

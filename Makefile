@@ -6,6 +6,13 @@
 ##
 
 SRC	=	src/main.c	\
+		src/uptime.c \
+		src/loadavg.c	\
+		src/ncurses.c	\
+		src/cpu.c	\
+		src/memory.c	\
+        src/pid.c	\
+		task.cc	\
 
 NAME =	my_top
 
@@ -15,7 +22,7 @@ CFLAGS	=	-W -Wall -Wextra -I./include -g
 
 all:	$(NAME)
 $(NAME):	$(OBJ)
-	cc -o $(NAME) $(OBJ) $(CFLAGS) -lncurses
+	epiclang -o $(NAME) $(OBJ) $(LDFLAGS) -lncurses
 clean:
 	rm -f $(OBJ)
 
