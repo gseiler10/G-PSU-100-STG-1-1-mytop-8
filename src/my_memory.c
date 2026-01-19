@@ -12,10 +12,9 @@
 #include "struct.h"
 #include "my.h"
 
-void get_memory(t_memory *mem)
+void read_meminfo(t_memory *mem, char *line)
 {
     FILE *file = fopen("/proc/meminfo", "r");
-    char line[256];
 
     if (file == NULL)
         return;

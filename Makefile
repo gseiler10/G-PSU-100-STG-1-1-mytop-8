@@ -10,9 +10,8 @@ SRC	=	src/main.c	\
 		src/loadavg.c	\
 		src/ncurses.c	\
 		src/cpu.c	\
-		src/memory.c	\
-        src/pid.c	\
-		task.cc	\
+		src/my_memory.c	\
+        src/pid.c
 
 NAME =	my_top
 
