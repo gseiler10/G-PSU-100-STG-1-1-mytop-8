@@ -31,6 +31,7 @@
     void get_loadavg(t_loadavg *load);
     void read_meminfo(t_memory *mem, char *line);
     void get_memory(t_memory *mem);
+    int my_strncmp(char *s1, char *s2, int n);
     void get_cpu(t_cpu *cpu);
     void clean_comm(char *comm);
     void get_process_stat(int pid, t_process *proc);
