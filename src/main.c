@@ -10,8 +10,8 @@
 #include <string.h>
 #include <unistd.h>
 #include "ncurses.h"
-#include "my.h"
-#include "struct.h"
+#include "../include/my.h"
+#include "../include/struct.h"
 
 int check_ncurses_init(void)
 {

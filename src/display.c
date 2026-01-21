@@ -10,8 +10,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include "struct.h"
-#include "my.h"
+#include "../include/struct.h"
+#include "../include/my.h"
 
 void display_all(void)
 {

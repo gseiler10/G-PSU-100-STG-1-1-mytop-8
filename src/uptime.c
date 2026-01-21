@@ -4,30 +4,22 @@
 ** File description:
 ** uptime.C
 */
+
 #include <ncurses.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include "struct.h"
-#include "my.h"
+#include "../include/struct.h"
+#include "../include/my.h"
 
-void get_uptime_seconds(double *sec)
+void convert_uptime(double sec, uptime_t *uptime)
 {
-    FILE *file = fopen("/proc/uptime", "r");
-    if (file == NULL)
-        return;
-    fscanf(file, "%lf", sec);
-    fclose(file);
-}
-
-void convert_uptime(double sec, t_time *uptime)
-{
-    uptime->heures = (int)sec / 3600;
+    uptime->hours = (int)sec / 3600;
     uptime->minutes = ((int)sec % 3600) / 60;
 }
 
-void get_users(t_time *uptime)
+void get_users(uptime_t *uptime)
 {
     uptime->users = 1;
 }
@@ -35,11 +27,18 @@ void get_users(t_time *uptime)
 void display_uptime(void)
 {
     double up_sec;
-    t_time uptime;
-    get_uptime_seconds(&up_sec);
+    uptime_t uptime;
+    FILE *file = fopen("/proc/uptime", "r");
+
+    if (!file) {
+        uptime.hours = 0;
+        uptime.minutes = 0;
+        uptime.users = 0;
+    }
+    fscanf(file, "%lf", &up_sec);
+    fclose(file);
     convert_uptime(up_sec, &uptime);
     get_users(&uptime);
-
     mvprintw(0, 5, "up %d:%02d, %d user",
-        uptime.heures, uptime.minutes, uptime.users);
+        uptime.hours, uptime.minutes, uptime.users);
 }

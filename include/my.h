@@ -18,25 +18,25 @@
     #include <sys/types.h>
     #include "struct.h"
 
-    void display_uptime(void);
-    void print_loadavg(void);
-    void print_tasks(void);
-    void print_cpu(void);
-    void print_memory(void);
-    void print_process_header(void);
-    void print_processes(void);
-    void debut_ncurse(void);
-    void fin_ncurses(void);
-    void display_all(void);
-    void get_loadavg(t_loadavg *load);
-    void read_meminfo(t_memory *mem, char *line);
-    void get_memory(t_memory *mem);
-    int my_strncmp(char *s1, char *s2, int n);
-    void get_cpu(t_cpu *cpu);
-    void clean_comm(char *comm);
-    void get_process_stat(int pid, t_process *proc);
-    void get_process_status(int pid, t_process_status *st);
-    int get_all_pids(int *pids, int max);
-    void print_one_process(t_process *p, t_process_status *s, int line);
+void display_uptime(void);
+void print_loadavg(void);
+void print_tasks(void);
+void print_cpu(void);
+void print_memory(void);
+void print_process_header(void);
+void print_processes(void);
+void debut_ncurse(void);
+void fin_ncurses(void);
+void display_all(void);
+void get_loadavg(loadavg_t *load);
+void read_meminfo(memory_t *mem, char *line);
+void get_memory(memory_t *mem);
+int my_strncmp(char *s1, char *s2, int n);
+void get_cpu(cpu_t *cpu);
+void clean_comm(char *comm);
+void get_process_stat(int pid, process_t *proc);
+void get_process_status(int pid, process_status_t *st);
+int get_all_pids(int *pids, int max);
+void print_one_process(process_t *p, process_status_t *s, int line);
 
-    #endif /* !MY_H_ */
+#endif

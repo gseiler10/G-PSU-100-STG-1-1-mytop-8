@@ -6,21 +6,33 @@
 ##
 
 SRC	=	src/main.c	\
-		src/uptime.c \
+		src/uptime.c	\
 		src/loadavg.c	\
 		src/ncurses.c	\
 		src/cpu.c	\
 		src/my_memory.c	\
-        src/pid.c
+        src/pid.c \
+		src/print_process.c \
+
+OBJ	=	main.o	\
+		uptime.o \
+		loadavg.o	\
+		ncurses.o	\
+		cpu.o	\
+		my_memory.o	\
+		print_process.o \
+        pid.o
 
 NAME =	my_top
 
-OBJ	=	$(SRC:.c=.o)
-
 CFLAGS	=	-W -Wall -Wextra -I./include -g
 
-all:	$(NAME)
-$(NAME):	$(OBJ)
+all:	exe
+
+$(OBJ):	$(SRC)
+	epiclang -c $(SRC) -lncurses -g -Wall
+
+exe:	$(OBJ)
 	epiclang -o $(NAME) $(OBJ) $(LDFLAGS) -lncurses
 clean:
 	rm -f $(OBJ)

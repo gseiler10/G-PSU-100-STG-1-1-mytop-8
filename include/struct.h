@@ -13,27 +13,25 @@
 
 #ifndef STRUCT_H_
     #define STRUCT_H_
+    #define ERREUR 1
+    #define TEMPS_ATTENTE 1000
+    #define MAX_PROCESSES 100
 
-
-#define ERREUR 1
-#define TEMPS_ATTENTE 1000
-#define MAX_PROCESSES 100
-
-typedef struct s_time {
-    int heures;
+typedef struct uptime_s {
+    int hours;
     int minutes;
     int users;
-} t_time;
+} uptime_t;
 
-typedef struct s_loadavg {
+typedef struct loadavg_s {
     double load1;
     double load5;
     double load15;
     int running;
     int total;
-} t_loadavg;
+} loadavg_t;
 
-typedef struct s_memory {
+typedef struct memory_s {
     long total;
     long free;
     long available;
@@ -41,9 +39,9 @@ typedef struct s_memory {
     long cached;
     long swap_total;
     long swap_free;
-} t_memory;
+} memory_t;
 
-typedef struct s_cpu {
+typedef struct cpu_s {
     long user;
     long nice;
     long system;
@@ -52,9 +50,9 @@ typedef struct s_cpu {
     long irq;
     long softirq;
     long steal;
-} t_cpu;
+} cpu_t;
 
-typedef struct s_process {
+typedef struct process_s {
     int pid;
     char state;
     char comm[256];
@@ -64,15 +62,15 @@ typedef struct s_process {
     long rss;
     int priority;
     int nice;
-} t_process;
+} process_t;
 
-typedef struct s_process_status {
+typedef struct process_status_s {
     int pid;
     char name[256];
     long vmsize;
     long vmrss;
     int threads;
     char state[32];
-} t_process_status;
+} process_status_t;
 
 #endif

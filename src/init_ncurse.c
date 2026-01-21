@@ -5,10 +5,13 @@
 ** init_ncurse.c
 */
 
+#include <ncurses.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include "my.h"
+#include "../include/struct.h"
+#include "../include/my.h"
 
 void debut_ncurse(void)
 {
