@@ -30,10 +30,10 @@ CFLAGS	=	-W -Wall -Wextra -I./include -g
 all:	exe
 
 $(OBJ):	$(SRC)
-	epiclang -c $(SRC) -lncurses -g -Wall
+	epiclang -c $(SRC)
 
 exe:	$(OBJ)
-	epiclang -o $(NAME) $(OBJ) $(LDFLAGS) -lncurses
+	epiclang -o $(NAME) $(OBJ) $(LDFLAGS) -lncurses -g -Wall
 clean:
 	rm -f $(OBJ)
 
