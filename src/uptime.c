@@ -24,21 +24,30 @@ void get_users(uptime_t *uptime)
     uptime->users = 1;
 }
 
+void get_current_time(struct tm **timeinfo)
+{
+    time_t now;
+
+    time(&now);
+    *timeinfo = localtime(&now);
+}
+
 void display_uptime(void)
 {
     double up_sec;
     uptime_t uptime;
-    FILE *file = fopen("/proc/uptime", "r");
+    FILE *file;
+    struct tm *timeinfo;
 
-    if (!file) {
-        uptime.hours = 0;
-        uptime.minutes = 0;
-        uptime.users = 0;
-    }
+    file = fopen("/proc/uptime", "r");
+    get_current_time(&timeinfo);
+    if (!file)
+        return;
     fscanf(file, "%lf", &up_sec);
     fclose(file);
     convert_uptime(up_sec, &uptime);
     get_users(&uptime);
-    mvprintw(0, 5, "up %d:%02d, %d user",
+    mvprintw(0, 5, "%02d:%02d:%02d up %d:%02d, %d user",
+        timeinfo->tm_hour, timeinfo->tm_min, timeinfo->tm_sec,
         uptime.hours, uptime.minutes, uptime.users);
 }

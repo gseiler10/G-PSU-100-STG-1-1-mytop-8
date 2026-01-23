@@ -8,16 +8,28 @@
 #include "../include/struct.h"
 #include "../include/my.h"
 
+void format_time(char *time_str, unsigned long time_total)
+{
+    unsigned long minutes;
+    unsigned long seconds;
+    unsigned long centis;
+
+    minutes = (time_total / 100) / 60;
+    seconds = (time_total / 100) % 60;
+    centis = time_total % 100;
+    sprintf(time_str, "%lu:%02lu.%02lu", minutes, seconds, centis);
+}
+
 void print_one_process(process_t *p, process_status_t *s, int line)
 {
+    char time_str[20];
+
+    format_time(time_str, p->utime + p->stime);
     clean_comm(p->comm);
-    mvprintw(6 + line, 0,
-        "%5d %-6s %2d %2d %6ld %5ld %c "
-        "%4.1f %4.1f %6lu %s",
-        p->pid, "user", p->priority, p->nice,
-        s->vmsize, s->vmrss, p->state,
-        0.0, 0.0, p->utime + p->stime,
-        s->name[0] ? s->name : p->comm);
+    mvprintw(6 + line, 0, "%5d %-6s %2d %2d %6ld %5ld %c "
+        "%4.1f %4.1f %s %s", p->pid, "user", p->priority,
+        p->nice, s->vmsize, s->vmrss, p->state, 0.0, 0.0,
+        time_str, s->name[0] ? s->name : p->comm);
 }
 
 void print_processes(void)

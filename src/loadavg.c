@@ -49,6 +49,6 @@ void print_tasks(void)
     get_loadavg(&load);
     sleeping = load.total - load.running;
     mvprintw(1, 0,
-        "Tasks: %d total, %d running, %d sleeping",
-        load.total, load.running, sleeping);
+        "Tasks: %d total, %d running, %d sleeping, %d stopped, %d zombie",
+        load.total, load.running, sleeping, 0, 0);
 }

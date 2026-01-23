@@ -26,22 +26,32 @@ void get_cpu(cpu_t *cpu)
     fclose(file);
 }
 
+void calculate_cpu_percentages(cpu_t *cpu, long total, double *vals)
+{
+    vals[0] = (cpu->user * 100.0) / total;
+    vals[1] = (cpu->system * 100.0) / total;
+    vals[2] = (cpu->nice * 100.0) / total;
+    vals[3] = (cpu->idle * 100.0) / total;
+    vals[4] = (cpu->iowait * 100.0) / total;
+    vals[5] = (cpu->irq * 100.0) / total;
+    vals[6] = (cpu->softirq * 100.0) / total;
+    vals[7] = (cpu->steal * 100.0) / total;
+}
+
 void print_cpu(void)
 {
     cpu_t cpu;
     long total;
-    double user;
-    double syst;
-    double id;
+    double vals[8];
 
     memset(&cpu, 0, sizeof(cpu));
     get_cpu(&cpu);
     total = cpu.user + cpu.nice + cpu.system + cpu.idle;
     if (total == 0)
         total = 1;
-    user = (cpu.user * 100.0) / total;
-    syst = (cpu.system * 100.0) / total;
-    id = (cpu.idle * 100.0) / total;
-    mvprintw(2, 0, "%%Cpu(s): %.1f us, %.1f sy, %.1f id",
-        user, syst, id);
+    calculate_cpu_percentages(&cpu, total, vals);
+    mvprintw(2, 0, "%%Cpu(s): %.1f us, %.1f sy, %.1f ni, "
+        "%.1f id, %.1f wa, %.1f hi, %.1f si, %.1f st",
+        vals[0], vals[1], vals[2], vals[3],
+        vals[4], vals[5], vals[6], vals[7]);
 }

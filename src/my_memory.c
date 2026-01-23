@@ -81,12 +81,14 @@ void print_memory(void)
 {
     memory_t mem;
     long used;
+    long swap_used;
 
     get_memory(&mem);
     used = mem.total - mem.free;
-    mvprintw(3, 0,
-        "MiB Mem: %.1f total, %.1f free, %.1f used",
-        mem.total / 1024.0,
-        mem.free / 1024.0,
-        used / 1024.0);
+    swap_used = mem.swap_total - mem.swap_free;
+    mvprintw(3, 0, "MiB Mem: %.1f total, %.1f free, %.1f used",
+        mem.total / 1024.0, mem.free / 1024.0, used / 1024.0);
+    mvprintw(4, 0, "MiB Swap: %.1f total, %.1f free, %.1f used",
+        mem.swap_total / 1024.0, mem.swap_free / 1024.0,
+        swap_used / 1024.0);
 }

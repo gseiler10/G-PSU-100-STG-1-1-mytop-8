@@ -17,6 +17,7 @@
     #include <dirent.h>
     #include <sys/types.h>
     #include "struct.h"
+    #include <time.h>
 
 void display_uptime(void);
 void print_loadavg(void);
@@ -38,5 +39,8 @@ void get_process_stat(int pid, process_t *proc);
 void get_process_status(int pid, process_status_t *st);
 int get_all_pids(int *pids, int max);
 void print_one_process(process_t *p, process_status_t *s, int line);
+void calculate_cpu_percentages(cpu_t *cpu, long total, double *vals);
+void format_time(char *time_str, unsigned long time_total);
+void get_current_time(struct tm **timeinfo);
 
 #endif
